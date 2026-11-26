@@ -2814,7 +2814,8 @@ func (s *Service) GetAestheticDataDetail(id, userID uint, showSolutionDetal bool
 
 // AdminLogin 管理员登录
 func (s *Service) AdminLogin(req *AdminLoginRequest) (*AdminLoginResponse, error) {
-	var admin Admin
+	return nil, nil
+	/*var admin Admin
 	result := s.db.Where("phone = ?", req.Phone).First(&admin)
 	if result.Error != nil {
 		if errors.Is(result.Error, gorm.ErrRecordNotFound) {
@@ -2847,7 +2848,7 @@ func (s *Service) AdminLogin(req *AdminLoginRequest) (*AdminLoginResponse, error
 	return &AdminLoginResponse{
 		Token:     token,
 		ExpiresIn: int64(expireAt.Sub(now).Seconds()),
-	}, nil
+	}, nil*/
 }
 
 // GetAdminByToken 根据token获取管理员信息

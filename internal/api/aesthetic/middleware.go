@@ -60,8 +60,13 @@ func (m *AuthMiddleware) UserAuth() gin.HandlerFunc {
 // AdminAuth 管理员鉴权中间件
 func (m *AuthMiddleware) AdminAuth() gin.HandlerFunc {
 	return func(ctx *gin.Context) {
+		ctx.AbortWithStatusJSON(401, &Response{
+				Code:    401,
+				Message: "请先登录",
+			})
+			
 		// 从请求头中获取token
-		authHeader := ctx.GetHeader("Authorization")
+		/*authHeader := ctx.GetHeader("Authorization")
 		if authHeader == "" {
 			ctx.AbortWithStatusJSON(401, &Response{
 				Code:    401,
@@ -85,7 +90,7 @@ func (m *AuthMiddleware) AdminAuth() gin.HandlerFunc {
 
 		// 将管理员ID存入上下文
 		ctx.Set("adminID", admin.ID)
-		ctx.Next()
+		ctx.Next()*/
 	}
 }
 
