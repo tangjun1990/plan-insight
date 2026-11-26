@@ -1,6 +1,8 @@
 package aesthetic
 
 import (
+	"net"
+	"net/http"
 	"strings"
 
 	"github.com/gin-gonic/gin"
@@ -60,13 +62,9 @@ func (m *AuthMiddleware) UserAuth() gin.HandlerFunc {
 // AdminAuth 管理员鉴权中间件
 func (m *AuthMiddleware) AdminAuth() gin.HandlerFunc {
 	return func(ctx *gin.Context) {
-		ctx.AbortWithStatusJSON(401, &Response{
-				Code:    401,
-				Message: "请先登录",
-			})
 			
 		// 从请求头中获取token
-		/*authHeader := ctx.GetHeader("Authorization")
+		authHeader := ctx.GetHeader("Authorization")
 		if authHeader == "" {
 			ctx.AbortWithStatusJSON(401, &Response{
 				Code:    401,
@@ -90,7 +88,7 @@ func (m *AuthMiddleware) AdminAuth() gin.HandlerFunc {
 
 		// 将管理员ID存入上下文
 		ctx.Set("adminID", admin.ID)
-		ctx.Next()*/
+		ctx.Next()
 	}
 }
 
@@ -119,5 +117,64 @@ func (m *AuthMiddleware) OpenAPIAuth() gin.HandlerFunc {
 		}
 
 		ctx.Next()
+	}
+}
+
+// IPWhitelist 预解析的白名单结构
+type IPWhitelist struct {
+	nets []*net.IPNet
+}
+
+// NewIPWhitelist 支持单 IP ("1.2.3.4") 和 CIDR 网段 ("10.0.0.0/8")
+func NewIPWhitelist(rules []string) (*IPWhitelist, error) {
+	wl := &IPWhitelist{nets: make([]*net.IPNet, 0, len(rules))}
+	for _, rule := range rules {
+		rule = strings.TrimSpace(rule)
+		if rule == "" {
+			continue
+		}
+		if !strings.Contains(rule, "/") {
+			if strings.Contains(rule, ":") {
+				rule += "/128" // IPv6 单 IP
+			} else {
+				rule += "/32" // IPv4 单 IP
+			}
+		}
+		_, ipNet, err := net.ParseCIDR(rule)
+		if err != nil {
+			return nil, err
+		}
+		wl.nets = append(wl.nets, ipNet)
+	}
+	return wl, nil
+}
+
+// Allow 判断客户端 IP 是否在白名单内
+func (wl *IPWhitelist) Allow(clientIP string) bool {
+	ip := net.ParseIP(clientIP)
+	if ip == nil {
+		return false
+	}
+	for _, ipNet := range wl.nets {
+		if ipNet.Contains(ip) {
+			return true
+		}
+	}
+	return false
+}
+
+// IPWhitelistMiddleware Gin 白名单中间件
+func (m *AuthMiddleware) IPWhitelistMiddleware(wl *IPWhitelist) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		// 依赖前面配置的 SetTrustedProxies 安全获取真实 IP
+		clientIP := c.ClientIP()
+		if !wl.Allow(clientIP) {
+			c.AbortWithStatusJSON(http.StatusForbidden, gin.H{
+				"code": 403,
+				"msg":  "access denied",
+			})
+			return
+		}
+		c.Next()
 	}
 }

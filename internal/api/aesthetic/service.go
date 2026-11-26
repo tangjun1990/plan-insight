@@ -2814,6 +2814,7 @@ func (s *Service) GetAestheticDataDetail(id, userID uint, showSolutionDetal bool
 
 // AdminLogin 管理员登录
 func (s *Service) AdminLogin(req *AdminLoginRequest) (*AdminLoginResponse, error) {
+
 	return nil, nil
 	/*var admin Admin
 	result := s.db.Where("phone = ?", req.Phone).First(&admin)
