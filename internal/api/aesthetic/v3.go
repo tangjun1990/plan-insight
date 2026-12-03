@@ -1548,6 +1548,10 @@ var (
 	subBoxByNumV3         map[int]subBoxItemV3
 	colorToBoxNumV3    map[int]int
 	wordToBoxNumV3     map[string]int
+
+	rootColorToBoxNumV3    map[int]int
+	rootWordToBoxNumV3     map[string]int
+
 	colorbarToBoxNumV3 map[int]int
 )
 
@@ -1560,15 +1564,12 @@ func ensureRenderIndexesV3() {
 
 		for _, box := range globalBoxV3 {
 			boxByNumV3[box.Num] = box
-			/*for _, colorNum := range box.Colors {
-				colorToBoxNumV3[colorNum] = box.Num
+			for _, colorNum := range box.Colors {
+				rootColorToBoxNumV3[colorNum] = box.Num
 			}
 			for _, word := range box.Words {
-				wordToBoxNumV3[word] = box.Num
+				rootWordToBoxNumV3[word] = box.Num
 			}
-			for _, colorbarNum := range box.ColorBars {
-				colorbarToBoxNumV3[colorbarNum] = box.Num
-			}*/
 		}
 
 		for _, subbox := range subBoxV3 {
@@ -1606,7 +1607,7 @@ func DrawToBoxV3(likedImages []string, likedColor, dislikedColor []int, words []
 	// 3.把喜欢的颜色合并到抽屉图
 	likedcolormap := make(map[int][]int, 0)
 	for _, v := range likedColor {
-		if boxNum, ok := colorToBoxNumV3[v]; ok {
+		if boxNum, ok := rootColorToBoxNumV3[v]; ok {
 			likedcolormap[boxNum] = append(likedcolormap[boxNum], v)
 		}
 	}
@@ -1631,7 +1632,7 @@ func DrawToBoxV3(likedImages []string, likedColor, dislikedColor []int, words []
 	// 4.把不喜欢的颜色合并到抽屉图
 	dislikedcolormap := make(map[int][]int, 0)
 	for _, v := range dislikedColor {
-		if boxNum, ok := colorToBoxNumV3[v]; ok {
+		if boxNum, ok := rootColorToBoxNumV3[v]; ok {
 			dislikedcolormap[boxNum] = append(dislikedcolormap[boxNum], v)
 		}
 	}
@@ -1656,7 +1657,7 @@ func DrawToBoxV3(likedImages []string, likedColor, dislikedColor []int, words []
 	// 把关键词合并到抽屉图
 	wordmap := make(map[int][]string, 0)
 	for _, v := range words {
-		if boxNum, ok := wordToBoxNumV3[v]; ok {
+		if boxNum, ok := rootWordToBoxNumV3[v]; ok {
 			wordmap[boxNum] = append(wordmap[boxNum], v)
 		}
 	}

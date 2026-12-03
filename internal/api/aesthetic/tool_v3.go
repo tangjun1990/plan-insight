@@ -174,6 +174,11 @@ func getBoxNumFromImageNameV3(imageName string) int {
 }
 
 func buildAestheticSummaryV3(likedColors []int, likedColorBars []int, likedAdjectives []string, likedImages []string) (string, subBoxItemV3, subBoxItemV3, []string) {
+	fmt.Println(likedColors)
+	fmt.Println(likedColorBars)
+	fmt.Println(likedAdjectives)
+	fmt.Println(likedImages)
+		
 	ensureRenderIndexesV3()
 	boxScores := make(map[int]int)
 	wordScores := make(map[string]int)
@@ -209,12 +214,14 @@ func buildAestheticSummaryV3(likedColors []int, likedColorBars []int, likedAdjec
 			boxScores[boxNum]++
 		}
 	}
+	fmt.Println("boxscore:", boxScores)
 	items := make([]subBoxItemV3, 0, len(boxScores))
 	for boxNum := range boxScores {
 		if box, ok := subBoxByNumV3[boxNum]; ok {
 			items = append(items, box)
 		}
 	}
+	fmt.Println("items:", items)
 	sort.Slice(items, func(i, j int) bool {
 		if boxScores[items[i].Num] == boxScores[items[j].Num] {
 			return items[i].name < items[j].name
