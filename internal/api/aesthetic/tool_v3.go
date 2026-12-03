@@ -215,8 +215,10 @@ func buildAestheticSummaryV3(likedColors []int, likedColorBars []int, likedAdjec
 		}
 	}
 	fmt.Println("boxscore:", boxScores)
+	fmt.Println("subBoxByNumV3:", subBoxByNumV3)
 	items := make([]subBoxItemV3, 0, len(boxScores))
-	for boxNum := range boxScores {
+	for boxNum, _ := range boxScores {
+		fmt.Println("single-subBoxByNumV3:", subBoxByNumV3[boxNum])
 		if box, ok := subBoxByNumV3[boxNum]; ok {
 			items = append(items, box)
 		}
