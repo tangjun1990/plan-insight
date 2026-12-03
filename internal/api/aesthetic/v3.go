@@ -838,7 +838,7 @@ func getRootBoxNum(boxNum int) int {
 			return item.RootBox
 		}
 	}
-	return 0
+	return 1
 }
 
 func getSubBox(boxNum int) []int {
@@ -1359,7 +1359,7 @@ func (s *Service) GetAestheticDataDetailV3(id, userID uint, showSolutionDetal bo
 	if err := s.db.Model(&UserSolution{}).Where("user_id = ?", userID).Where("a_id = ?", cast.ToInt(data.ID)).First(&targetSolution).Error; err == nil {
 		targetSolutionID = int(targetSolution.ID)
 	}
-	background := getBackgroundURLV3(primaryBox.Num)
+	background := getBackgroundURLV3(getRootBoxNum(primaryBox.Num))
 	likedColorWords := buildTopColorWordsV3(likedColors, 6)
 	dislikedColorWords := buildTopColorWordsV3(dislikedColors, 6)
 	selectedColorBars := getColorBarDetailsV3(likedColorBars)
