@@ -24,127 +24,165 @@ type colorbarItem struct {
 var globalColorbar = []colorbarItem{
 	{
 		1,
-		"/colorbar/1.png",
+		"/colorbar/1.jpg",
+	},
+	{
+		2,
+		"/colorbar/2.jpg",
+	},
+	{
+		3,
+		"/colorbar/3.jpg",
 	},
 	{
 		4,
-		"/colorbar/4.png",
+		"/colorbar/4.jpg",
+
+	},
+	{
+		5,
+		"/colorbar/5.jpg",
 	},
 	{
 		6,
-		"/colorbar/6.png",
+		"/colorbar/6.jpg",
 	},
 	{
 		7,
-		"/colorbar/7.png",
+		"/colorbar/7.jpg",
 	},
 	{
 		8,
-		"/colorbar/8.png",
+		"/colorbar/8.jpg",
+	},
+	{
+		9,
+		"/colorbar/9.jpg",
 	},
 	{
 		10,
-		"/colorbar/10.png",
+		"/colorbar/10.jpg",
 	},
 	{
 		11,
-		"/colorbar/11.png",
+		"/colorbar/11.jpg",
 	},
 	{
 		12,
-		"/colorbar/12.png",
+		"/colorbar/12.jpg",
+	},
+	{
+		13,
+		"/colorbar/13.jpg",
 	},
 	{
 		14,
-		"/colorbar/14.png",
+		"/colorbar/14.jpg",
 	},
 	{
 		15,
-		"/colorbar/15.png",
+		"/colorbar/15.jpg",
+	},
+	{
+		16,
+		"/colorbar/16.jpg",
 	},
 	{
 		17,
-		"/colorbar/17.png",
+		"/colorbar/17.jpg",
+	},
+	{
+		18,
+		"/colorbar/18.jpg",
 	},
 	{
 		19,
-		"/colorbar/19.png",
-	},
+		"/colorbar/19.jpg",
+	},	
 	{
 		20,
-		"/colorbar/20.png",
-	},
+		"/colorbar/20.jpg",
+	},	
 	{
 		21,
-		"/colorbar/21.png",
-	},
-
+		"/colorbar/21.jpg",
+	},	
+	{
+		22,
+		"/colorbar/22.jpg",
+	},	
 	{
 		23,
-		"/colorbar/23.png",
-	},
-
+		"/colorbar/23.jpg",
+	},	
+	{
+		24,
+		"/colorbar/24.jpg",
+	},	
 	{
 		25,
-		"/colorbar/25.png",
-	},
+		"/colorbar/25.jpg",
+	},	
 	{
 		26,
-		"/colorbar/26.png",
-	},
+		"/colorbar/26.jpg",
+	},	
 	{
 		27,
-		"/colorbar/27.png",
-	},
+		"/colorbar/27.jpg",
+	},	
 	{
 		28,
-		"/colorbar/28.png",
-	},
+		"/colorbar/28.jpg",
+	},	
 	{
 		29,
-		"/colorbar/29.png",
-	},
+		"/colorbar/29.jpg",
+	},	
+	{
+		30,
+		"/colorbar/30.jpg",
+	},	
 	{
 		31,
-		"/colorbar/31.png",
-	},
+		"/colorbar/31.jpg",
+	},	
+	{
+		32,
+		"/colorbar/32.jpg",
+	},	
 	{
 		33,
-		"/colorbar/33.png",
-	},
+		"/colorbar/33.jpg",
+	},	
+	{
+		34,
+		"/colorbar/34.jpg",
+	},	
 	{
 		35,
-		"/colorbar/35.png",
-	},
+		"/colorbar/35.jpg",
+	},	
 	{
 		36,
-		"/colorbar/36.png",
-	},
+		"/colorbar/36.jpg",
+	},	
 	{
 		37,
-		"/colorbar/37.png",
-	},
+		"/colorbar/37.jpg",
+	},	
 	{
 		38,
-		"/colorbar/38.png",
-	},
+		"/colorbar/38.jpg",
+	},	
+	{
+		39,
+		"/colorbar/39.jpg",
+	},	
 	{
 		40,
-		"/colorbar/40.png",
-	},
-	{
-		41,
-		"/colorbar/41.png",
-	},
-
-	{
-		47,
-		"/colorbar/47.png",
-	},
-	{
-		48,
-		"/colorbar/48.png",
-	},
+		"/colorbar/40.jpg",
+	},	
 }
 
 type boxItemV3 struct {
@@ -339,6 +377,478 @@ var globalImageV3 = []string{
 	"9-1-55.webp",
 	"9-1-56.webp",
 	"9-1-57.webp",
+}
+
+type subBoxItemV3 struct {
+	Num     int
+	name    string
+	StartX  int
+	StartY  int
+	Words   []string
+	Colors  []int
+	Comment string
+	RootBox int
+}
+
+var subBoxV3 = []subBoxItemV3{
+	{
+		1,
+		"可爱",
+		360,
+		465,
+		[]string{"可爱的", "孩子气的", "伶俐的"},
+		[]int{31, 33, 35},
+		"",
+		2,
+	},
+
+	{
+		2,
+		"阳光",
+		150,
+		745,
+		[]string{"阳光的", "愉快的"},
+		[]int{23, 30, 25},
+		"",
+		1,
+	},
+
+	{
+		3,
+		"亲和",
+		580,
+		745,
+		[]string{"有亲和力的", "活跃的"},
+		[]int{22, 26},
+		"",
+		1,
+	},
+
+	{
+		4,
+		"开放",
+		440,
+		995,
+		[]string{"开朗的", "轻松的", "开放的"},
+		[]int{21, 32, 43, 56},
+		"",
+		1,
+	},
+
+	{
+		5,
+		"朝气",
+		150,
+		1220,
+		[]string{"有生气的", "朝气蓬勃的"},
+		[]int{2, 5},
+		"",
+		1,
+	},
+
+	{
+		6,
+		"华丽",
+		440,
+		1320,
+		[]string{"绚丽的", "娇媚的", "华丽的"},
+		[]int{3, 9, 11, 19, 89},
+		"",
+		4,
+	},
+
+	{
+		7,
+		"动感",
+		150,
+		1640,
+		[]string{"充满活力的", "进取的"},
+		[]int{6},
+		"",
+		3,
+	},
+
+	{
+		8,
+		"热情",
+		150,
+		1850,
+		[]string{"热烈的", "刺激的"},
+		[]int{10, 95},
+		"",
+		3,
+	},
+
+	{
+		9,
+		"强力",
+		150,
+		2080,
+		[]string{"精力旺盛的", "动感的"},
+		[]int{1, 130},
+		"",
+		3,
+	},
+
+	{
+		10,
+		"艳丽",
+		510,
+		1640,
+		[]string{"魅惑的"},
+		[]int{29, 20},
+		"",
+		4,
+	},
+
+	{
+		11,
+		"豪华",
+		510,
+		1960,
+		[]string{"豪华的", "富于装饰的"},
+		[]int{13, 91, 93, 99},
+		"",
+		4,
+	},
+
+	{
+		12,
+		"充实",
+		810,
+		1640,
+		[]string{"充实的", "深邃的"},
+		[]int{12, 81, 103, 110, 86, 92, 94},
+		"",
+		4,
+	},
+
+	{
+		13,
+		"粗犷",
+		510,
+		2280,
+		[]string{"粗犷的", "健壮的", "坚韧的"},
+		[]int{112, 115, 96, 105},
+		"",
+		5,
+	},
+
+	{
+		14,
+		"动人",
+		810,
+		185,
+		[]string{"甜美的", "楚楚动人的"},
+		[]int{41, 50},
+		"",
+		6,
+	},
+
+	{
+		15,
+		"浪漫",
+		1440,
+		185,
+		[]string{"清纯的", "浪漫的"},
+		[]int{39, 49},
+		"",
+		6,
+	},
+
+	{
+		16,
+		"娇美",
+		1160,
+		745,
+		[]string{"精美的", "抒情的", "端庄的"},
+		[]int{59, 60},
+		"",
+		8,
+	},
+
+	{
+		17,
+		"细致",
+		1490,
+		745,
+		[]string{"细致的", "有品位的"},
+		[]int{51, 71, 79},
+		"",
+		8,
+	},
+
+	{
+		18,
+		"优雅",
+		1160,
+		1095,
+		[]string{"女性化的", "幽雅的", "优雅的", "华美的"},
+		[]int{40, 69, 70, 80, 90},
+		"",
+		8,
+	},
+
+	{
+		19,
+		"上品",
+		1450,
+		1185,
+		[]string{"精美的"},
+		[]int{48, 78},
+		"",
+		8,
+	},
+
+	{
+		20,
+		"自然",
+		810,
+		1220,
+		[]string{"自然的", "朴素的", "田园的"},
+		[]int{54, 63, 64, 74, 83},
+		"",
+		7, 
+	},
+
+	{
+		21,
+		"休闲",
+		810,
+		745,
+		[]string{"休闲的", "舒适的"},
+		[]int{42, 53},
+		"",
+		7,
+	},
+
+	{
+		22,
+		"温和",
+		810,
+		455,
+		[]string{"温和的", "安宁的", "温柔的", "家居的"},
+		[]int{52, 61, 62},
+		"",
+		7,
+	},
+
+	{
+		23,
+		"惬意",
+		1440,
+		455,
+		[]string{"惬意的", "水灵灵的"},
+		[]int{36, 45, 65, 44, 55},
+		"",
+		7,
+	},
+
+	{
+		24,
+		"新鲜",
+		1710,
+		745,
+		[]string{"鲜活的"},
+		[]int{4, 34, 66},
+		"",
+		7,
+	},
+
+	{
+		25,
+		"静妙",
+		1710,
+		1105,
+		[]string{"安静的", "精致的"},
+		[]int{58, 75, 85, 122},
+		"",
+		9,
+	},
+
+	{
+		26,
+		"洗练",
+		1810,
+		1465,
+		[]string{"洗练的", "都市气息的"},
+		[]int{57, 67, 68},
+		"",
+		9,
+	},
+
+	{
+		27,
+		"知性",
+		1810,
+		1745,
+		[]string{"文化气息的", "知性的"},
+		[]int{87, 76, 88},
+		"",
+		9,
+	},
+
+	{
+		28,
+		"风度",
+		1450,
+		1635,
+		[]string{"质朴的", "风度翩翩的"},
+		[]int{124, 125, 72, 84},
+		"",
+		9,
+	},
+
+	{
+		29,
+		"传统",
+		1100,
+		1905,
+		[]string{"传统的", "潜心的"},
+		[]int{82, 100, 101, 106, 104, 109},
+		"",
+		10,
+	},
+
+	{
+		30,
+		"坚实",
+		1450,
+		1905,
+		[]string{"正统的", "坚实的"},
+		[]int{98, 73, 102},
+		"",
+		11,
+	},
+
+	{
+		31,
+		"考究",
+		1810,
+		2025,
+		[]string{"考究的"},
+		[]int{107, 117},
+		"",
+		11,
+	},
+
+	{
+		32,
+		"厚重",
+		1000,
+		2390,
+		[]string{"厚重的"},
+		[]int{119, 129, 114, 116, 120},
+		"",
+		12,
+	},
+
+	{
+		33,
+		"格调",
+		1450,
+		2280,
+		[]string{"有格调的", "坚定的", "正宗的"},
+		[]int{111, 113, 126},
+		"",
+		12,
+	},
+
+	{
+		34,
+		"正式",
+		1810,
+		2280,
+		[]string{"新鲜的", "肃穆的", "正式的", "高尚的"},
+		[]int{118, 127, 128},
+		"",
+		13,
+	},
+
+	{
+		35,
+		"简洁",
+		2190,
+		375,
+		[]string{"清冷的", "清雅的"},
+		[]int{38, 46},
+		"",
+		14,
+	},
+
+	{
+		36,
+		"清净",
+		2410,
+		375,
+		[]string{"清净的", "清爽的"},
+		[]int{27, 47, 121},
+		"",
+		14,
+	},
+
+	{
+		37,
+		"青春",
+		2190,
+		905,
+		[]string{"青春洋溢的", "轻快的"},
+		[]int{17, 18, 37, 15, 24},
+		"",
+		15,
+	},
+
+	{
+		38,
+		"明快",
+		2190,
+		1285,
+		[]string{"迅捷的", "运动的"},
+		[]int{8, 14, 7},
+		"",
+		15,
+	},
+
+	{
+		39,
+		"先进",
+		2290,
+		1745,
+		[]string{"革新的", "进步的", "敏锐的"},
+		[]int{16, 28, 108},
+		"",
+		16,
+	},
+
+	{
+		40,
+		"技术",
+		2190,
+		2025,
+		[]string{"精确的", "现代化的", "人工的"},
+		[]int{77, 97, 123},
+		"",
+		16,
+	},
+}
+
+func getRootBoxNum(boxNum int) int {
+	for _, item := range subBoxV3 {
+		if item.Num == boxNum {
+			return item.RootBox
+		}
+	}
+	return 0
+}
+
+func getSubBox(boxNum int) []int {
+	subBox := make([]int, 0)
+	for _, item := range subBoxV3 {
+		if item.RootBox == boxNum {
+			subBox = append(subBox, item.Num)
+		}
+	}
+	return subBox
 }
 
 var globalBoxV3 = []boxItemV3{
@@ -852,7 +1362,21 @@ func (s *Service) GetAestheticDataDetailV3(id, userID uint, showSolutionDetal bo
 	likedColorWords := buildTopColorWordsV3(likedColors, 6)
 	dislikedColorWords := buildTopColorWordsV3(dislikedColors, 6)
 	selectedColorBars := getColorBarDetailsV3(likedColorBars)
-	return &AestheticDataRspV3{AestheticDataRsp: AestheticDataRsp{AestheticData: data, Comment: comment, LikedColorDesc: buildColorDescItemsV3(likedColors), DislikedColorDesc: buildColorDescItemsV3(dislikedColors), LikedAdjectiveDesc: likedAdjectives, LikedLifeImageDesc: likedLifeImageDesc, LikedAreaImageDesc: likedAreaImageDesc, Summary: summary, WordBaseOnColor: resultWord, IsCollection: isCollection, SolutionList: solutionList, TargetSolutionID: targetSolutionID}, Tag: primaryBox.Tag, Attitude: primaryBox.Attitude, ColorBars: selectedColorBars, Background: background, LikedColorWords: likedColorWords, DislikedColorWords: dislikedColorWords}, nil
+	rootTag, rootAttitude := getRootTagAndAttitude(primaryBox.Num)
+	return &AestheticDataRspV3{AestheticDataRsp: AestheticDataRsp{AestheticData: data, Comment: comment, LikedColorDesc: buildColorDescItemsV3(likedColors), DislikedColorDesc: buildColorDescItemsV3(dislikedColors), LikedAdjectiveDesc: likedAdjectives, LikedLifeImageDesc: likedLifeImageDesc, LikedAreaImageDesc: likedAreaImageDesc, Summary: summary, WordBaseOnColor: resultWord, IsCollection: isCollection, SolutionList: solutionList, TargetSolutionID: targetSolutionID}, Tag: rootTag, Attitude: rootAttitude, ColorBars: selectedColorBars, Background: background, LikedColorWords: likedColorWords, DislikedColorWords: dislikedColorWords}, nil
+}
+
+func getRootTagAndAttitude(boxNum int) ([]string, string) {
+	if boxNum <= 0 {
+		return []string{""}, ""
+	}
+	rootBox := getRootBoxNum(boxNum)
+	for _, box := range globalBoxV3 {
+		if box.Num == rootBox {
+			return box.Tag, box.Attitude
+		}
+	}
+	return []string{""}, ""
 }
 
 func getBackgroundURLV3(boxNum int) string {
@@ -1008,6 +1532,7 @@ func (s *Service) SaveAestheticDataV3(userID uint, source int, req *AestheticDat
 	if primaryBox.Comment != "" {
 		comment = append(comment, primaryBox.Comment)
 	}
+
 	// 返回保存的数据
 	return &AestheticDataRsp{
 		AestheticData:    data,
@@ -1020,6 +1545,7 @@ func (s *Service) SaveAestheticDataV3(userID uint, source int, req *AestheticDat
 var (
 	renderIndexOnceV3  sync.Once
 	boxByNumV3         map[int]boxItemV3
+	subBoxByNumV3         map[int]subBoxItemV3
 	colorToBoxNumV3    map[int]int
 	wordToBoxNumV3     map[string]int
 	colorbarToBoxNumV3 map[int]int
@@ -1034,7 +1560,7 @@ func ensureRenderIndexesV3() {
 
 		for _, box := range globalBoxV3 {
 			boxByNumV3[box.Num] = box
-			for _, colorNum := range box.Colors {
+			/*for _, colorNum := range box.Colors {
 				colorToBoxNumV3[colorNum] = box.Num
 			}
 			for _, word := range box.Words {
@@ -1042,7 +1568,19 @@ func ensureRenderIndexesV3() {
 			}
 			for _, colorbarNum := range box.ColorBars {
 				colorbarToBoxNumV3[colorbarNum] = box.Num
+			}*/
+		}
+
+		for _, subbox := range subBoxV3 {
+			subBoxByNumV3[subbox.Num] = subbox
+			for _, colorNum := range subbox.Colors {
+				colorToBoxNumV3[colorNum] = subbox.Num
 			}
+			for _, word := range subbox.Words {
+				wordToBoxNumV3[word] = subbox.Num
+			}
+			// colorbar与boxnum一一对应，都是1-40
+			colorbarToBoxNumV3[subbox.Num] = subbox.Num
 		}
 	})
 }

@@ -173,7 +173,7 @@ func getBoxNumFromImageNameV3(imageName string) int {
 	return cast.ToInt(strings.Split(parts[2], ".")[0])
 }
 
-func buildAestheticSummaryV3(likedColors []int, likedColorBars []int, likedAdjectives []string, likedImages []string) (string, boxItemV3, boxItemV3, []string) {
+func buildAestheticSummaryV3(likedColors []int, likedColorBars []int, likedAdjectives []string, likedImages []string) (string, subBoxItemV3, subBoxItemV3, []string) {
 	ensureRenderIndexesV3()
 	boxScores := make(map[int]int)
 	wordScores := make(map[string]int)
@@ -197,7 +197,11 @@ func buildAestheticSummaryV3(likedColors []int, likedColorBars []int, likedAdjec
 	}
 	for _, imageName := range likedImages {
 		if boxNum := getBoxNumFromImageNameV3(imageName); boxNum > 0 {
-			boxScores[boxNum]++
+			// 此处的boxnum为rootbox，需要获取到subbox再统计分数
+			subbox := getSubBox(boxNum)
+			for _, i := range subbox {
+				boxScores[i]++
+			}
 		}
 	}
 	for _, colorBarNum := range likedColorBars {
@@ -205,9 +209,9 @@ func buildAestheticSummaryV3(likedColors []int, likedColorBars []int, likedAdjec
 			boxScores[boxNum]++
 		}
 	}
-	items := make([]boxItemV3, 0, len(boxScores))
+	items := make([]subBoxItemV3, 0, len(boxScores))
 	for boxNum := range boxScores {
-		if box, ok := boxByNumV3[boxNum]; ok {
+		if box, ok := subBoxByNumV3[boxNum]; ok {
 			items = append(items, box)
 		}
 	}
@@ -217,7 +221,7 @@ func buildAestheticSummaryV3(likedColors []int, likedColorBars []int, likedAdjec
 		}
 		return boxScores[items[i].Num] > boxScores[items[j].Num]
 	})
-	primary, secondary := boxItemV3{}, boxItemV3{}
+	primary, secondary := subBoxItemV3{}, subBoxItemV3{}
 	if len(items) > 0 {
 		primary = items[0]
 	}
