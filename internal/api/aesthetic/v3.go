@@ -1339,9 +1339,10 @@ func (s *Service) GetAestheticDataDetailV3(id, userID uint, showSolutionDetal bo
 		}
 	}
 	summary, primaryBox, secondaryBox, resultWord := buildAestheticSummaryV3(likedColors, likedColorBars, likedAdjectives, likedImages)
+	rootTag, rootAttitude, rootcomment := getRootBoxExtra(primaryBox.Num)
 	comment := make([]string, 0, 1)
-	if primaryBox.Comment != "" {
-		comment = append(comment, primaryBox.Comment)
+	if rootcomment != "" {
+		comment = append(comment, rootcomment)
 	}
 	solutionList := make([]SolutionItem, 0)
 	if showSolutionDetal && primaryBox.Num > 0 {
@@ -1362,21 +1363,21 @@ func (s *Service) GetAestheticDataDetailV3(id, userID uint, showSolutionDetal bo
 	likedColorWords := buildTopColorWordsV3(likedColors, 6)
 	dislikedColorWords := buildTopColorWordsV3(dislikedColors, 6)
 	selectedColorBars := getColorBarDetailsV3(likedColorBars)
-	rootTag, rootAttitude := getRootTagAndAttitude(primaryBox.Num)
+	
 	return &AestheticDataRspV3{AestheticDataRsp: AestheticDataRsp{AestheticData: data, Comment: comment, LikedColorDesc: buildColorDescItemsV3(likedColors), DislikedColorDesc: buildColorDescItemsV3(dislikedColors), LikedAdjectiveDesc: likedAdjectives, LikedLifeImageDesc: likedLifeImageDesc, LikedAreaImageDesc: likedAreaImageDesc, Summary: summary, WordBaseOnColor: resultWord, IsCollection: isCollection, SolutionList: solutionList, TargetSolutionID: targetSolutionID}, Tag: rootTag, Attitude: rootAttitude, ColorBars: selectedColorBars, Background: background, LikedColorWords: likedColorWords, DislikedColorWords: dislikedColorWords}, nil
 }
 
-func getRootTagAndAttitude(boxNum int) ([]string, string) {
+func getRootBoxExtra(boxNum int) ([]string, string, string) {
 	if boxNum <= 0 {
-		return []string{""}, ""
+		return []string{""}, "", ""
 	}
 	rootBox := getRootBoxNum(boxNum)
 	for _, box := range globalBoxV3 {
 		if box.Num == rootBox {
-			return box.Tag, box.Attitude
+			return box.Tag, box.Attitude, box.Comment
 		}
 	}
-	return []string{""}, ""
+	return []string{""}, "", ""
 }
 
 func getBackgroundURLV3(boxNum int) string {
