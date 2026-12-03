@@ -1558,7 +1558,7 @@ var (
 func ensureRenderIndexesV3() {
 	renderIndexOnceV3.Do(func() {
 		boxByNumV3 = make(map[int]boxItemV3, len(globalBoxV3))
-		subBoxByNumV3 = make(map[int]subBoxItemV3)
+		subBoxByNumV3 = make(map[int]subBoxItemV3, len(subBoxV3))
 		colorToBoxNumV3 = make(map[int]int)
 		wordToBoxNumV3 = make(map[string]int)
 		colorbarToBoxNumV3 = make(map[int]int)
@@ -1574,6 +1574,7 @@ func ensureRenderIndexesV3() {
 		}
 
 		for _, subbox := range subBoxV3 {
+			fmt.Println("sub:", subbox)
 			subBoxByNumV3[subbox.Num] = subbox
 			for _, colorNum := range subbox.Colors {
 				colorToBoxNumV3[colorNum] = subbox.Num
