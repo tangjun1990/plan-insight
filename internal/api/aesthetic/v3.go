@@ -1544,20 +1544,44 @@ func (s *Service) SaveAestheticDataV3(userID uint, source int, req *AestheticDat
 
 var (
 	renderIndexOnceV3  sync.Once
-	boxByNumV3         map[int]boxItemV3
-	subBoxByNumV3      map[int]subBoxItemV3
-	colorToBoxNumV3    map[int]int
-	wordToBoxNumV3     map[string]int
+	boxByNumV3         = make(map[int]boxItemV3, len(globalBoxV3))
+	subBoxByNumV3      = make(map[int]subBoxItemV3, len(subBoxV3))
+	colorToBoxNumV3    = make(map[int]int)
+	wordToBoxNumV3     = make(map[string]int)
 
-	rootColorToBoxNumV3    map[int]int
-	rootWordToBoxNumV3     map[string]int
+	rootColorToBoxNumV3    = make(map[int]int)
+	rootWordToBoxNumV3     = make(map[string]int)
 
-	colorbarToBoxNumV3 map[int]int
+	colorbarToBoxNumV3 = make(map[int]int)
 )
+func init() {
+	for _, box := range globalBoxV3 {
+		boxByNumV3[box.Num] = box
+		for _, colorNum := range box.Colors {
+			rootColorToBoxNumV3[colorNum] = box.Num
+		}
+		for _, word := range box.Words {
+			rootWordToBoxNumV3[word] = box.Num
+		}
+	}
+
+	for _, subbox := range subBoxV3 {
+		fmt.Println("subbbbbb:", subbox)
+		subBoxByNumV3[subbox.Num] = subbox
+		for _, colorNum := range subbox.Colors {
+			colorToBoxNumV3[colorNum] = subbox.Num
+		}
+		for _, word := range subbox.Words {
+			wordToBoxNumV3[word] = subbox.Num
+		}
+		// colorbar与boxnum一一对应，都是1-40
+		colorbarToBoxNumV3[subbox.Num] = subbox.Num
+	}
+}
 
 func ensureRenderIndexesV3() {
 	renderIndexOnceV3.Do(func() {
-		boxByNumV3 = make(map[int]boxItemV3, len(globalBoxV3))
+		/*boxByNumV3 = make(map[int]boxItemV3, len(globalBoxV3))
 		subBoxByNumV3 = make(map[int]subBoxItemV3, len(subBoxV3))
 		colorToBoxNumV3 = make(map[int]int)
 		wordToBoxNumV3 = make(map[string]int)
@@ -1584,7 +1608,7 @@ func ensureRenderIndexesV3() {
 			}
 			// colorbar与boxnum一一对应，都是1-40
 			colorbarToBoxNumV3[subbox.Num] = subbox.Num
-		}
+		}*/
 	})
 }
 
