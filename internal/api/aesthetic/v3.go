@@ -1556,7 +1556,7 @@ var (
 )
 
 func ensureRenderIndexesV3() {
-	//renderIndexOnceV3.Do(func() {
+	renderIndexOnceV3.Do(func() {
 		boxByNumV3 = make(map[int]boxItemV3, len(globalBoxV3))
 		subBoxByNumV3 = make(map[int]subBoxItemV3, len(subBoxV3))
 		colorToBoxNumV3 = make(map[int]int)
@@ -1574,7 +1574,7 @@ func ensureRenderIndexesV3() {
 		}
 
 		for _, subbox := range subBoxV3 {
-			fmt.Println("sub:", subbox)
+			fmt.Println("subbbbbb:", subbox)
 			subBoxByNumV3[subbox.Num] = subbox
 			for _, colorNum := range subbox.Colors {
 				colorToBoxNumV3[colorNum] = subbox.Num
@@ -1585,7 +1585,7 @@ func ensureRenderIndexesV3() {
 			// colorbar与boxnum一一对应，都是1-40
 			colorbarToBoxNumV3[subbox.Num] = subbox.Num
 		}
-	//})
+	})
 }
 
 func DrawToBoxV3(likedImages []string, likedColor, dislikedColor []int, words []string) string {
