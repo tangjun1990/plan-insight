@@ -174,11 +174,6 @@ func getBoxNumFromImageNameV3(imageName string) int {
 }
 
 func buildAestheticSummaryV3(likedColors []int, likedColorBars []int, likedAdjectives []string, likedImages []string) (string, subBoxItemV3, subBoxItemV3, []string) {
-	fmt.Println(likedColors)
-	fmt.Println(likedColorBars)
-	fmt.Println(likedAdjectives)
-	fmt.Println(likedImages)
-		
 	ensureRenderIndexesV3()
 	boxScores := make(map[int]int)
 	wordScores := make(map[string]int)
