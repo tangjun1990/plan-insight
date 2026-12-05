@@ -209,8 +209,7 @@ func buildAestheticSummaryV3(likedColors []int, likedColorBars []int, likedAdjec
 			boxScores[boxNum]++
 		}
 	}
-	fmt.Println("boxscore:", boxScores)
-	fmt.Println("subBoxByNumV3:", subBoxByNumV3)
+
 	items := make([]subBoxItemV3, 0, len(boxScores))
 	for boxNum, _ := range boxScores {
 		fmt.Println("single-subBoxByNumV3:", subBoxByNumV3[boxNum])
@@ -218,7 +217,7 @@ func buildAestheticSummaryV3(likedColors []int, likedColorBars []int, likedAdjec
 			items = append(items, box)
 		}
 	}
-	fmt.Println("items:", items)
+
 	sort.Slice(items, func(i, j int) bool {
 		if boxScores[items[i].Num] == boxScores[items[j].Num] {
 			return items[i].name < items[j].name
@@ -248,6 +247,7 @@ func buildAestheticSummaryV3(likedColors []int, likedColorBars []int, likedAdjec
 	if primary.Num == 0 {
 		return "", primary, secondary, words
 	}
+	primary.Comment = primary.Comment + "---" + primary.Attitude
 	if secondary.Num == 0 {
 		return fmt.Sprintf(" %s派 ", primary.name), primary, secondary, words
 	}
