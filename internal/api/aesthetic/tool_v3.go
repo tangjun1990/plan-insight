@@ -75,7 +75,7 @@ func getRandomSolutionImageRelPathsV3(boxNum, count int) ([]string, error) {
 		return nil, err
 	}
 	if len(matches) < count {
-		return nil, fmt.Errorf("box %d 的方案图片不足%d张", boxNum, count)
+		count = len(matches)
 	}
 	r := rand.New(rand.NewSource(time.Now().UnixNano()))
 	r.Shuffle(len(matches), func(i, j int) { matches[i], matches[j] = matches[j], matches[i] })
