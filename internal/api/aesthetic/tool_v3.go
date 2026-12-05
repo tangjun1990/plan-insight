@@ -247,7 +247,8 @@ func buildAestheticSummaryV3(likedColors []int, likedColorBars []int, likedAdjec
 	if primary.Num == 0 {
 		return "", primary, secondary, words
 	}
-	primary.Comment = primary.Comment + "---" + primary.Attitude
+	primary.Comment = primary.Comment + primary.Attitude
+	primary.Tag = primary.Tag[0:3] // 取前3个，4个会导致页面展示换行
 	if secondary.Num == 0 {
 		return fmt.Sprintf(" %s派 ", primary.name), primary, secondary, words
 	}
