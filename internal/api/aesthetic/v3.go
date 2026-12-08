@@ -1743,7 +1743,7 @@ func DrawToBoxV3(likedImages []string, likedColor, dislikedColor []int, words []
 	tempDir := "./"
 
 	// 输入图片路径 (实际使用时请替换为实际图片路径)
-	inputPath := filepath.Join(tempDir, "boxbase-5.jpg")
+	inputPath := filepath.Join(tempDir, "boxbase-6.jpg")
 
 	// 输出图片路径
 	outputPath := filepath.Join(tempDir, fmt.Sprintf("boximg/outputV3_%d_%d.jpg", time.Now().UnixNano(), rand.Intn(1000)+9000))
@@ -1758,12 +1758,12 @@ func DrawToBoxV3(likedImages []string, likedColor, dislikedColor []int, words []
 	// 3.把喜欢的颜色合并到抽屉图
 	likedcolormap := make(map[int][]int, 0)
 	for _, v := range likedColor {
-		if boxNum, ok := rootColorToBoxNumV3[v]; ok {
+		if boxNum, ok := colorToBoxNumV3[v]; ok {
 			likedcolormap[boxNum] = append(likedcolormap[boxNum], v)
 		}
 	}
 	for boxNum, v := range likedcolormap {
-		box, ok := boxByNumV3[boxNum]
+		box, ok := subBoxByNumV3[boxNum]
 		if !ok {
 			continue
 		}
@@ -1783,12 +1783,12 @@ func DrawToBoxV3(likedImages []string, likedColor, dislikedColor []int, words []
 	// 4.把不喜欢的颜色合并到抽屉图
 	dislikedcolormap := make(map[int][]int, 0)
 	for _, v := range dislikedColor {
-		if boxNum, ok := rootColorToBoxNumV3[v]; ok {
+		if boxNum, ok := colorToBoxNumV3[v]; ok {
 			dislikedcolormap[boxNum] = append(dislikedcolormap[boxNum], v)
 		}
 	}
 	for boxNum, v := range dislikedcolormap {
-		box, ok := boxByNumV3[boxNum]
+		box, ok := subBoxByNumV3[boxNum]
 		if !ok {
 			continue
 		}
@@ -1808,12 +1808,12 @@ func DrawToBoxV3(likedImages []string, likedColor, dislikedColor []int, words []
 	// 把关键词合并到抽屉图
 	wordmap := make(map[int][]string, 0)
 	for _, v := range words {
-		if boxNum, ok := rootWordToBoxNumV3[v]; ok {
+		if boxNum, ok := wordToBoxNumV3[v]; ok {
 			wordmap[boxNum] = append(wordmap[boxNum], v)
 		}
 	}
 	for vnum, v := range wordmap {
-		box, ok := boxByNumV3[vnum]
+		box, ok := subBoxByNumV3[vnum]
 		if !ok {
 			continue
 		}
