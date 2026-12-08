@@ -189,12 +189,14 @@ func buildAestheticSummaryV3(likedColors []int, likedColorBars []int, likedAdjec
 			boxScores[boxNum]++
 		}
 	}
+	fmt.Println("boxScores---1:", boxScores)
 	for _, word := range likedAdjectives {
 		wordScores[word]++
 		if boxNum, ok := wordToBoxNumV3[word]; ok {
 			boxScores[boxNum]++
 		}
 	}
+	fmt.Println("boxScores---2:", boxScores)
 	for _, imageName := range likedImages {
 		if boxNum := getBoxNumFromImageNameV3(imageName); boxNum > 0 {
 			// 此处的boxnum为rootbox，需要获取到subbox再统计分数
@@ -204,11 +206,15 @@ func buildAestheticSummaryV3(likedColors []int, likedColorBars []int, likedAdjec
 			}
 		}
 	}
+	fmt.Println("boxScores---3:", boxScores)
 	for _, colorBarNum := range likedColorBars {
 		if boxNum, ok := colorbarToBoxNumV3[colorBarNum]; ok {
 			boxScores[boxNum]++
 		}
 	}
+	fmt.Println("boxScores---4:", boxScores)
+
+
 
 	items := make([]subBoxItemV3, 0, len(boxScores))
 	for boxNum, _ := range boxScores {
@@ -225,6 +231,7 @@ func buildAestheticSummaryV3(likedColors []int, likedColorBars []int, likedAdjec
 		return boxScores[items[i].Num] > boxScores[items[j].Num]
 	})
 	primary, secondary := subBoxItemV3{}, subBoxItemV3{}
+	fmt.Println("items:", items)
 	if len(items) > 0 {
 		primary = items[0]
 	}
