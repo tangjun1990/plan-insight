@@ -112,7 +112,7 @@ func (s *Service) getActiveOpenUserByPhoneV3(phone string) (*User, error) {
 }
 
 // GetOpenAestheticDataListV3 开放平台获取用户审美报告列表（V3）
-// 逻辑参考 GetUserAestheticDataListV3：返回用户全部版本报告列表，由版本字段区分。
+// 保持开放平台前半段用户信息获取逻辑不变，仅返回 source=1、version=3 的报告，且每条数据补齐为 V3 详情结构。
 func (s *Service) GetOpenAestheticDataListV3(req *OpenAestheticListRequest) (*PageResponse, error) {
 	phone := req.Phone
 	if !isValidPhoneNumber(phone) {
@@ -128,7 +128,7 @@ func (s *Service) GetOpenAestheticDataListV3(req *OpenAestheticListRequest) (*Pa
 	if err := s.db.Where("phone = ?", phone).First(&user).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return &PageResponse{
-				List:     []*AestheticDataRsp{},
+				List:     []*AestheticDataRspV3{},
 				Total:    0,
 				Page:     page,
 				PageSize: pageSize,
@@ -140,7 +140,37 @@ func (s *Service) GetOpenAestheticDataListV3(req *OpenAestheticListRequest) (*Pa
 		return nil, errors.New("用户已被禁用")
 	}
 
-	return s.GetUserAestheticDataListV3(user.ID, page, pageSize)
+	var total int64
+	if err := s.db.Model(&AestheticData{}).Where("source = ?", 1).Where("user_id = ? AND version = ?", user.ID, 3).Count(&total).Error; err != nil {
+		return nil, err
+	}
+
+	var list []AestheticData
+	if err := s.db.Where("user_id = ?", user.ID).
+		Where("source = ?", 1).
+		Where("version = ?", 3).
+		Order("created_at DESC").
+		Offset((page - 1) * pageSize).
+		Limit(pageSize).
+		Find(&list).Error; err != nil {
+		return nil, err
+	}
+
+	result := make([]*AestheticDataRspV3, 0, len(list))
+	for _, item := range list {
+		detail, err := s.GetAestheticDataDetailV3(item.ID, user.ID, false)
+		if err != nil {
+			return nil, err
+		}
+		result = append(result, detail)
+	}
+
+	return &PageResponse{
+		List:     result,
+		Total:    total,
+		Page:     page,
+		PageSize: pageSize,
+	}, nil
 }
 
 // GetOpenUserSolutionListV3 开放平台获取用户方案列表（V3）
