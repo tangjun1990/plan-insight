@@ -365,15 +365,6 @@ func (c *Controller) CreateUserSolution(ctx *gin.Context) {
 	}
 
 	userID := c.GetUserID(ctx)
-	user, err := c.service.GetUserByID(userID)
-	if err != nil {
-		c.ResponseError(ctx, 500, "获取用户信息失败: "+err.Error())
-		return
-	}
-	if !c.service.IsProActive(user) {
-		c.ResponseError(ctx, 403, "您未开通pro版，请联系PLAN客服开通！")
-		return
-	}
 
 	aid, convErr := strconv.Atoi(req.AID)
 	if convErr != nil || aid <= 0 {
@@ -445,16 +436,7 @@ func (c *Controller) GetUserSolutionList(ctx *gin.Context) {
 	pageSize, _ := strconv.Atoi(ctx.DefaultQuery("page_size", "10"))
 
 	userID := c.GetUserID(ctx)
-	// Pro准入校验
-	user, err := c.service.GetUserByID(userID)
-	if err != nil {
-		c.ResponseError(ctx, 500, "获取用户信息失败: "+err.Error())
-		return
-	}
-	if !c.service.IsProActive(user) {
-		c.ResponseError(ctx, 403, "您未开通pro版，请联系PLAN客服开通！")
-		return
-	}
+
 	resp, err := c.service.GetUserSolutionList(userID, page, pageSize)
 	if err != nil {
 		c.ResponseError(ctx, 500, "获取数据失败: "+err.Error())
@@ -483,16 +465,7 @@ func (c *Controller) GetUserSolutionDetail(ctx *gin.Context) {
 	}
 
 	userID := c.GetUserID(ctx)
-	// Pro准入校验
-	user, err := c.service.GetUserByID(userID)
-	if err != nil {
-		c.ResponseError(ctx, 500, "获取用户信息失败: "+err.Error())
-		return
-	}
-	if !c.service.IsProActive(user) {
-		c.ResponseError(ctx, 403, "您未开通pro版，请联系PLAN客服开通！")
-		return
-	}
+
 	data, err := c.service.GetUserSolutionDetail(userID, uint(sid))
 	if err != nil {
 		c.ResponseError(ctx, 500, "获取方案详情失败: "+err.Error())

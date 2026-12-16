@@ -217,8 +217,20 @@ var globalImageV3 = []string{
 	"1-1-14.webp",
 	"1-1-15.webp",
 	"1-1-16.webp",
+	"1-1-17.webp",
+	"1-1-18.webp",
+	"1-1-19.webp",
+	"1-1-20.webp",
+	"1-1-21.webp",
+	"1-1-22.webp",
+	"1-1-23.webp",
+	"1-1-24.webp",
+	"1-1-25.webp",
+	"1-1-26.webp",
+	"1-1-27.webp",
+	"1-1-28.webp",
+	"1-1-29.webp",
 
-	"1-2-1.webp",
 	"1-2-2.webp",
 	"1-2-3.webp",
 	"1-2-4.webp",
@@ -234,8 +246,20 @@ var globalImageV3 = []string{
 	"1-2-14.webp",
 	"1-2-15.webp",
 	"1-2-16.webp",
+	"1-2-17.webp",
+	"1-2-18.webp",
+	"1-2-19.webp",
+	"1-2-20.webp",
+	"1-2-21.webp",
+	"1-2-22.webp",
+	"1-2-23.webp",
+	"1-2-24.webp",
+	"1-2-25.webp",
+	"1-2-26.webp",
+	"1-2-27.webp",
+	"1-2-28.webp",
+	"1-2-29.webp",
 
-	"2-1-1.webp",
 	"2-1-2.webp",
 	"2-1-3.webp",
 	"2-1-4.webp",
@@ -251,6 +275,19 @@ var globalImageV3 = []string{
 	"2-1-14.webp",
 	"2-1-15.webp",
 	"2-1-16.webp",
+	"2-1-17.webp",
+	"2-1-18.webp",
+	"2-1-19.webp",
+	"2-1-20.webp",
+	"2-1-21.webp",
+	"2-1-22.webp",
+	"2-1-23.webp",
+	"2-1-24.webp",
+	"2-1-25.webp",
+	"2-1-26.webp",
+	"2-1-27.webp",
+	"2-1-28.webp",
+	"2-1-29.webp",
 
 	"3-1-1.webp",
 	"3-1-2.webp",
@@ -268,6 +305,19 @@ var globalImageV3 = []string{
 	"3-1-14.webp",
 	"3-1-15.webp",
 	"3-1-16.webp",
+	"3-1-17.webp",
+	"3-1-18.webp",
+	"3-1-19.webp",
+	"3-1-20.webp",
+	"3-1-21.webp",
+	"3-1-22.webp",
+	"3-1-23.webp",
+	"3-1-24.webp",
+	"3-1-25.webp",
+	"3-1-26.webp",
+	"3-1-27.webp",
+	"3-1-28.webp",
+	"3-1-29.webp",
 
 	"5-1-1.webp",
 	"5-1-2.webp",
@@ -285,6 +335,19 @@ var globalImageV3 = []string{
 	"5-1-14.webp",
 	"5-1-15.webp",
 	"5-1-16.webp",
+	"5-1-17.webp",
+	"5-1-18.webp",
+	"5-1-19.webp",
+	"5-1-20.webp",
+	"5-1-21.webp",
+	"5-1-22.webp",
+	"5-1-23.webp",
+	"5-1-24.webp",
+	"5-1-25.webp",
+	"5-1-26.webp",
+	"5-1-27.webp",
+	"5-1-28.webp",
+	"5-1-29.webp",
 
 	"6-1-1.webp",
 	"6-1-2.webp",
@@ -302,6 +365,19 @@ var globalImageV3 = []string{
 	"6-1-14.webp",
 	"6-1-15.webp",
 	"6-1-16.webp",
+	"6-1-17.webp",
+	"6-1-18.webp",
+	"6-1-19.webp",
+	"6-1-20.webp",
+	"6-1-21.webp",
+	"6-1-22.webp",
+	"6-1-23.webp",
+	"6-1-24.webp",
+	"6-1-25.webp",
+	"6-1-26.webp",
+	"6-1-27.webp",
+	"6-1-28.webp",
+	"6-1-29.webp",
 
 	"8-1-1.webp",
 	"8-1-2.webp",
@@ -319,6 +395,19 @@ var globalImageV3 = []string{
 	"8-1-14.webp",
 	"8-1-15.webp",
 	"8-1-16.webp",
+	"8-1-17.webp",
+	"8-1-18.webp",
+	"8-1-19.webp",
+	"8-1-20.webp",
+	"8-1-21.webp",
+	"8-1-22.webp",
+	"8-1-23.webp",
+	"8-1-24.webp",
+	"8-1-25.webp",
+	"8-1-26.webp",
+	"8-1-27.webp",
+	"8-1-28.webp",
+	"8-1-29.webp",
 
 	"9-1-1.webp",
 	"9-1-2.webp",
@@ -392,6 +481,170 @@ type subBoxItemV3 struct {
 	ColorComment string
 	Tag          []string
 	Attitude     string
+}
+
+// 图片采用29个分区，但可以映射到40个区
+type ImageBoxItemV3 struct {
+	Num int
+	Name string
+	SubBoxSet []int
+}
+
+func ImageBoxToSubBox(imageBoxNum int) []int {
+	for _, item := range imageBoxV3 {
+		if item.Num == imageBoxNum {
+			return item.SubBoxSet
+		}
+	}
+	return nil
+}
+
+var imageBoxV3 = []ImageBoxItemV3{
+	{
+		1,
+		"可爱的",
+		[]int{1},
+	},
+	{
+		2,
+		"亲和力",
+		[]int{3},
+	},
+	{
+		3,
+		"阳光的",
+		[]int{2,4,5},
+	},
+	{
+		4,
+		"动感的",
+		[]int{6,7,8},
+	},
+	{
+		5,
+		"华丽的",
+		[]int{9,10},
+	},
+	{
+		6,
+		"华丽的",
+		[]int{11},
+	},
+	{
+		7,
+		"充实的",
+		[]int{12},
+	},
+	{
+		8,
+		"粗犷的",
+		[]int{13},
+	},
+	{
+		9,
+		"楚楚动人的",
+		[]int{14},
+	},
+	{
+		10,
+		"浪漫的",
+		[]int{15},
+	},
+	{
+		11,
+		"娇美的",
+		[]int{16},
+	},
+	{
+		12,
+		"细致的",
+		[]int{17},
+	},
+	{
+		13,
+		"优雅的",
+		[]int{18,19},
+	},
+	{
+		14,
+		"自然的",
+		[]int{20},
+	},
+	{
+		15,
+		"休闲的",
+		[]int{21},
+	},
+	{
+		16,
+		"温和的",
+		[]int{22},
+	},
+	{
+		17,
+		"惬意的",
+		[]int{23,24},
+	},
+	{
+		18,
+		"静妙的",
+		[]int{25},
+	},
+	{
+		19,
+		"洗练的",
+		[]int{26},
+	},
+	{
+		20,
+		"知性的",
+		[]int{27},
+	},
+	{
+		21,
+		"风度翩翩的",
+		[]int{28},
+	},
+	{
+		22,
+		"传统的",
+		[]int{29},
+	},
+	{
+		23,
+		"考究的",
+		[]int{30,31},
+	},
+	{
+		24,
+		"厚重的",
+		[]int{32},
+	},
+	{
+		25,
+		"格调的",
+		[]int{33},
+	},
+	{
+		26,
+		"正式的",
+		[]int{34},
+	},
+	{
+		27,
+		"简洁的",
+		[]int{35,36},
+	},
+	{
+		28,
+		"青春的",
+		[]int{37,38},
+	},
+	{
+		29,
+		"先进的",
+		[]int{39,40},
+	},
 }
 
 var subBoxV3 = []subBoxItemV3{
@@ -1289,15 +1542,7 @@ func (c *Controller) CreateUserSolutionV3(ctx *gin.Context) {
 		return
 	}
 	userID := c.GetUserID(ctx)
-	user, err := c.service.GetUserByID(userID)
-	if err != nil {
-		c.ResponseError(ctx, 500, "获取用户信息失败: "+err.Error())
-		return
-	}
-	if !c.service.IsProActive(user) {
-		c.ResponseError(ctx, 403, "您未开通pro版，请联系PLAN客服开通！")
-		return
-	}
+
 	aid, convErr := strconv.Atoi(req.AID)
 	if convErr != nil || aid <= 0 {
 		c.ResponseError(ctx, 400, "无效的aid参数")
@@ -1320,16 +1565,7 @@ func (c *Controller) GetUserSolutionDetailV3(ctx *gin.Context) {
 	}
 
 	userID := c.GetUserID(ctx)
-	// Pro准入校验
-	user, err := c.service.GetUserByID(userID)
-	if err != nil {
-		c.ResponseError(ctx, 500, "获取用户信息失败: "+err.Error())
-		return
-	}
-	if !c.service.IsProActive(user) {
-		c.ResponseError(ctx, 403, "您未开通pro版，请联系PLAN客服开通！")
-		return
-	}
+
 	data, err := c.service.GetUserSolutionDetailV3(userID, uint(sid))
 	if err != nil {
 		c.ResponseError(ctx, 500, "获取方案详情失败: "+err.Error())
