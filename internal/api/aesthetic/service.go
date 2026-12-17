@@ -208,6 +208,7 @@ func (s *Service) GetUserByID(userID uint) (*User, error) {
 	if result.Error != nil {
 		return nil, result.Error
 	}
+	user.IsPro = 1 // 默认都开通pro，因为这个功能不需要验证权限了
 	return &user, nil
 }
 
