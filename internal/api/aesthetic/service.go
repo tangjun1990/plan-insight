@@ -209,6 +209,10 @@ func (s *Service) GetUserByID(userID uint) (*User, error) {
 		return nil, result.Error
 	}
 	user.IsPro = 1 // 默认都开通pro，因为这个功能不需要验证权限了
+	// 过期时间默认1个月后
+	expireAt := time.Now().Add(24 * time.Hour * 30)
+	user.ProExpireAt = &expireAt
+
 	return &user, nil
 }
 
