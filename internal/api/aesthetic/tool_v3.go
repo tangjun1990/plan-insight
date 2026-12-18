@@ -18,7 +18,7 @@ func getAllColorBarV3() []colorbarItem {
 
 func getAllWordV3() []string {
 	allword := make([]string, 0)
-	for _, item := range globalBoxV3 {
+	for _, item := range subBoxV3 {
 		allword = append(allword, item.Words...)
 	}
 	return allword
